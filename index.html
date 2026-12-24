@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>مانجا | مكتبة عربية</title>
+  <style>
+    :root {
+      --bg:#0a0a0a;
+      --panel:#111;
+      --card:#171717;
+      --card2:#1d1d1d;
+      --text:#f5f5f5;
+      --muted:#9a9a9a;
+      --accent:#e50914;
+      --line:#292929;
+      --ok:#34b66a;
+      --warn:#efb535;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .shell{width:min(1240px,calc(100% - 36px));margin:auto}
+    header{height:78px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(10,10,10,.88);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .brandMark{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#ff2330,var(--accent));box-shadow:0 8px 28px rgba(229,9,20,.22);font-size:22px;font-weight:900}
+    .brand h1{font-size:20px;margin:0 0 3px}
+    .brand p{margin:0;color:var(--muted);font-size:12px}
+    .statusChip{max-width:280px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;text-align:left;direction:ltr}
+    .statusDot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 12px currentColor}
+    main{padding:28px 0 60px}
+    .hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .heroText h2{margin:0 0 7px;font-size:clamp(25px,5vw,38px);letter-spacing:-1px}
+    .heroText p{margin:0;color:var(--muted);font-size:14px}
+    .tools{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+    .tabs{display:flex;gap:7px;flex:1}
+    .tab{min-height:42px;padding:9px 15px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);transition:.18s}
+    .tab:hover{border-color:#555}
+    .tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent);font-weight:800;box-shadow:0 8px 24px rgba(229,9,20,.16)}
+    .search{position:relative;width:min(330px,32vw)}
+    .search input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);outline:0;padding:0 39px 0 13px}
+    .search input:focus{border-color:#777}
+    .search span{position:absolute;right:13px;top:9px;color:var(--muted);font-size:18px}
+    .stateRow{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .state{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+    .state i{width:8px;height:8px;border-radius:50%;background:#777}
+    .state[data-state="loading"] i{background:var(--warn);animation:pulse 1s infinite alternate}
+    .state[data-state="success"] i{background:var(--ok)}
+    .state[data-state="error"] i{background:var(--accent)}
+    @keyframes pulse{to{opacity:.28}}
+    .retry{border:1px solid #663038;border-radius:8px;background:#1b1012;color:#f3d8da;padding:7px 11px}
+    .retry[hidden]{display:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:21px 14px}
+    .card{min-width:0;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:11px;background:var(--card);overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-4px);border-color:#555;box-shadow:0 14px 34px rgba(0,0,0,.38)}
+    .coverWrap{position:relative;aspect-ratio:2/2.85;overflow:hidden;background:linear-gradient(110deg,#1a1a1a 8%,#252525 18%,#1a1a1a 33%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+    @keyframes shimmer{to{background-position:-200% 0}}
+    .cover{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+    .card:hover .cover{transform:scale(1.025)}
+    .title{min-height:56px;padding:10px 10px 12px;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:14px;font-weight:700;line-height:1.6}
+    .empty{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:44px 18px;text-align:center;color:var(--muted)}
+    .errorBox{grid-column:1/-1;border:1px solid #56242a;border-radius:12px;background:#1a0d0f;padding:38px 18px;text-align:center;color:#ecc6c9}
+    .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px}
+    .pager[hidden]{display:none}
+    .pageBtn{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);padding:0 14px}
+    .pageBtn:hover:not(:disabled){border-color:#666;background:var(--card2)}
+    .pageBtn:disabled{opacity:.35;cursor:not-allowed}
+    .pageNum{min-width:82px;text-align:center;color:var(--muted);font-size:13px}
+    details{margin-top:30px;border:1px solid var(--line);border-radius:10px;background:#0f0f0f;padding:12px 15px;color:var(--muted);font-size:13px}
+    details summary{color:#ddd;cursor:pointer;font-weight:700}
+    .workerForm{display:flex;gap:8px;margin-top:12px}
+    .workerForm input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);padding:0 12px}
+    .workerForm button{border:0;border-radius:8px;background:var(--accent);color:white;padding:0 14px}
+    pre{direction:ltr;text-align:left;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#070707;padding:13px;color:#ddd;line-height:1.55}
+    @media(max-width:720px){
+      .shell{width:calc(100% - 24px)}
+      header{height:68px}
+      .brand p{display:none}
+      .brand h1{font-size:17px}
+      .brandMark{width:38px;height:38px}
+      .statusChip{max-width:150px}
+      main{padding-top:20px}
+      .heroText p{display:none}
+      .tools{align-items:stretch;flex-direction:column}
+      .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+      .tab{padding-inline:5px;font-size:13px}
+      .search{width:100%}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px 9px}
+      .title{min-height:52px;font-size:13px}
+      .workerForm{flex-direction:column}
+      .workerForm button{height:42px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <div class="brand">
+        <div class="brandMark">م</div>
+        <div><h1>مانجا العربية</h1><p>مكتبتك اليومية للمانجا</p></div>
+      </div>
+      <div class="statusChip"><i class="statusDot" id="proxyDot"></i><span id="proxyName">جاهز للاتصال</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="heroText">
+        <h2>اكتشف عالم المانجا</h2>
+        <p>تابع أحدث العناوين من ثلاث منصات عربية</p>
+      </div>
+    </section>
+
+    <section class="tools" aria-label="أدوات التصفح">
+      <nav class="tabs" aria-label="مصادر المانجا">
+        <button class="tab" data-source="swat" aria-selected="true">Swat Manga</button>
+        <button class="tab" data-source="teamx" aria-selected="false">Team X</button>
+        <button class="tab" data-source="starz" aria-selected="false">Manga Starz</button>
+      </nav>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن مانجا..." autocomplete="off"></label>
+    </section>
+
+    <div class="stateRow">
+      <div class="state" id="state" data-state="loading"><i></i><span id="stateText">جارٍ الاتصال بالمصدر...</span></div>
+      <button class="retry" id="retry" hidden>إعادة المحاولة</button>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="pager" id="pager" hidden>
+      <button class="pageBtn" id="prev">السابق</button>
+      <span class="pageNum" id="pageNum">صفحة 1</span>
+      <button class="pageBtn" id="next">التالي</button>
+    </div>
+
+    <details>
+      <summary>إعداد بروكسي Cloudflare Worker الخاص بك</summary>
+      <p>الوصول المباشر يُجرّب أولًا. عنده حاجز CORS يُستخدم Worker الخاص، ثم البروكسيات الاحتياطية. الكاش المحلي يحافظ على النتيجة لمدة 30 دقيقة.</p>
+      <form class="workerForm" id="workerForm">
+        <input id="workerUrl" type="url" placeholder="https://example.workers.dev">
+        <button type="submit">حفظ</button>
+      </form>
+      <pre>export default {
+  async fetch(request) {
+    const target = new URL(request.url).searchParams.get("url");
+    if (!target) return new Response("missing url", { status: 400 });
+    const res = await fetch(target, {
+      headers: { "User-Agent": "Mozilla/5.0" }
+    });
+    return new Response(await res.arrayBuffer(), {
+      status: res.status,
+      headers: {
+        "Content-Type": res.headers.get("content-type") || "text/plain",
+        "Access-Control-Allow-Origin": "*"
+      }
+    });
+  }
+}</pre>
+    </details>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+    const sources = {
+      swat:{name:"Swat Manga",kind:"api",page:1,base:"https://meshmanga.com",url:p=>`https://meshmanga.com/v2/api/v2/series/?page=${p}`},
+      teamx:{name:"Team X",kind:"html",base:"https://fareeqx.com/",url:()=> "https://fareeqx.com/"},
+      starz:{name:"Manga Starz",kind:"html",base:"https://starzmanga.org/",url:()=> "https://starzmanga.org/"}
+    };
+    const proxies = [
+      {name:"cors.x2u.in",url:t=>`https://cors.x2u.in/?url=${encodeURIComponent(t)}`},
+      {name:"corsmirror.onrender.com",url:t=>`https://corsmirror.onrender.com/v1/cors?url=${encodeURIComponent(t)}`},
+      {name:"ThingProxy",url:t=>`https://thingproxy.freeboard.io/fetch/${t}`}
+    ];
+    const placeholder = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430"><rect width="300" height="430" fill="#202020"/><rect x="62" y="70" width="176" height="246" rx="12" fill="#292929"/><path d="M105 202h90M105 220h68" stroke="#777" stroke-width="7" stroke-linecap="round"/><text x="150" y="352" fill="#777" font-family="sans-serif" font-size="16" text-anchor="middle">صورة غير متوفرة</text></svg>');
+
+    const grid=document.getElementById("grid"), state=document.getElementById("state"), stateText=document.getElementById("stateText");
+    const retry=document.getElementById("retry"), search=document.getElementById("search"), pager=document.getElementById("pager");
+    const prev=document.getElementById("prev"), next=document.getElementById("next"), pageNum=document.getElementById("pageNum");
+    const proxyName=document.getElementById("proxyName"), proxyDot=document.getElementById("proxyDot");
+    let active="swat", items=[], seq=0, hasNext=false;
+
+    function workerProxy(){
+      try{
+        const href=localStorage.getItem("manga-cors-worker");
+        if(!href)return null;
+        const u=new URL(href);
+        if(u.protocol!=="https:")return null;
+        return {name:"Cloudflare Worker",url:t=>{const w=new URL(u.href);w.searchParams.set("url",t);return w.href}};
+      }catch{return null}
+    }
+
+    async function fetchText(target){
+      const chain=[{name:"Direct",url:target},workerProxy(),...proxies].filter(Boolean);
+      const controllers=[];
+      const attempts=chain.map(async p=>{
+        const controller=new AbortController();
+        controllers.push(controller);
+        const timer=setTimeout(()=>controller.abort(),8000);
+        try{
+          const url=p.name==="Direct"?target:p.url(target);
+          const r=await fetch(url,{mode:"cors",credentials:"omit",signal:controller.signal});
+          if(!r.ok)throw new Error(`HTTP ${r.status}`);
+          const text=await r.text();
+          if(!text.trim())throw new Error("استجابة فارغة");
+          return{text,proxy:p.name};
+        }finally{clearTimeout(timer)}
+      });
+      try{
+        const result=await Promise.any(attempts);
+        controllers.forEach(controller=>controller.abort());
+        return result;
+      }
+      catch{throw new Error("تعذر الاتصال بكل القنوات المتاحة")}
+    }
+
+    function cacheKey(source){return `manga-cache:${source}:${sources[source].page||1}`}
+    function readCache(){
+      try{const v=JSON.parse(localStorage.getItem(cacheKey(active))||"null");if(v&&Date.now()-v.time<1800000)return v}catch{}
+      return null
+    }
+    function writeCache(value){try{localStorage.setItem(cacheKey(active),JSON.stringify({time:Date.now(),value}))}catch{}}
+
+    function absoluteUrl(value,base){
+      if(!value)return "";
+      try{return new URL(value,base).href}catch{return ""}
+    }
+
+    function parseHtml(html){
+      const doc=new DOMParser().parseFromString(html,"text/html"), key=active==="teamx"?"a[href*='/series/']":"a[href*='/manga/']", seen=new Set(), out=[];
+      doc.querySelectorAll(key).forEach(a=>{
+        const url=absoluteUrl(a.getAttribute("href"),sources[active].base);
+        if(!url||seen.has(url))return;
+        seen.add(url);
+        const box=a.closest("article,li,.manga-item,.series-item,.bs,.bsx,.post,.page-item-detail")||a;
+        const img=a.querySelector("img")||box.querySelector("img");
+        const attrs=img?["data-src","data-lazy-src","data-original","src"]:[];
+        let image="";
+        for(const attr of attrs){if(img?.getAttribute(attr)){image=img.getAttribute(attr).trim();break}}
+        if(!image&&img?.getAttribute("srcset"))image=img.getAttribute("srcset").trim().split(/[,\s]/)[0];
+        const title=(a.getAttribute("title")||a.getAttribute("aria-label")||img?.getAttribute("alt")||a.textContent||"").trim().replace(/\s+/g," ");
+        if(title)out.push({title,url,image:absoluteUrl(image,sources[active].base)});
+      });
+      return out;
+    }
+
+    function card(item){
+      const a=document.createElement("a");
+      a.className="card";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
+      a.setAttribute("aria-label",`${item.title} - فتح في تبويب جديد`);
+      const wrap=document.createElement("div");wrap.className="coverWrap";
+      const img=document.createElement("img");img.className="cover";img.loading="lazy";img.decoding="async";img.alt=item.title;
+      img.src=item.image||placeholder;
+      img.addEventListener("error",()=>{if(img.src!==placeholder)img.src=placeholder},{once:true});
+      const title=document.createElement("div");title.className="title";title.textContent=item.title;
+      wrap.append(img);a.append(wrap,title);return a
+    }
+
+    function render(){
+      const q=search.value.trim().toLocaleLowerCase();
+      const shown=items.filter(x=>x.title.toLocaleLowerCase().includes(q));
+      grid.replaceChildren();
+      if(!shown.length){
+        const e=document.createElement("div");e.className=items.length?"empty":"errorBox";
+        e.textContent=items.length?"لا توجد نتائج مطابقة للبحث":"لا توجد مانجا لعرضها";
+        grid.append(e);return
+      }
+      grid.append(...shown.map(card))
+    }
+
+    async function load(){
+      const key=seq++, source=sources[active];state.dataset.state="loading";stateText.textContent=`جارٍ جلب مانجا ${source.name}...`;
+      retry.hidden=true;proxyName.textContent="تجربة قنوات الاتصال";proxyDot.style.color="#efb535";pager.hidden=source.kind==="html";
+      grid.replaceChildren();
+      for(let i=0;i<5;i++){const s=document.createElement("div");s.className="card";s.innerHTML='<div class="coverWrap"></div><div class="title"></div>';grid.append(s)}
+      try{
+        const cached=readCache();
+        let text,proxy;
+        if(cached){items=cached.value.items;hasNext=cached.value.hasNext;proxy="Cache";}
+        else{
+          const got=await fetchText(source.url(source.page));text=got.text;proxy=got.proxy;
+          if(source.kind==="api"){
+            const data=JSON.parse(text);
+            if(!Array.isArray(data.results))throw new Error("تنسيق JSON غير متوقع");
+            items=data.results.map(x=>{
+              const poster=x.poster||{};
+              const image=poster.medium||poster.small||poster.large||poster.original||poster.src||"";
+              return{title:String(x.title||"").trim(),url:absoluteUrl(`/series/${encodeURIComponent(x.slug||x.id||"")}`,source.base),image:absoluteUrl(image,source.base)}
+            }).filter(x=>x.title&&x.url);
+            hasNext=Boolean(data.next)
+          }else{items=parseHtml(text);hasNext=false}
+          writeCache({items,hasNext})
+        }
+        if(key!==seq)return;
+        render();
+        state.dataset.state="success";stateText.textContent=`تم جلب ${items.length} عنوانًا من ${source.name}`;
+        proxyName.textContent=proxy==="Direct"?"Direct (بدون بروكسي)":proxy==="Cache"?"Cache (نسخة مخبأة)":`B ${proxy}`;
+        proxyDot.style.color="#34b66a";
+        if(source.kind==="api"){prev.disabled=source.page<=1;next.disabled=!hasNext;pageNum.textContent=`صفحة ${source.page}`}
+      }catch(e){
+        if(key!==seq)return;
+        items=[];render();state.dataset.state="error";stateText.textContent=`تعذر جلب البيانات: ${e.message}`;
+        proxyName.textContent="اتصال غير ناجح";proxyDot.style.color="#e50914";retry.hidden=false
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+      if(active===b.dataset.source)return;
+      active=b.dataset.source;search.value="";
+      document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t===b)));
+      if(active==="swat")sources.swat.page=1;seq++;load()
+    }));
+    search.addEventListener("input",render);retry.addEventListener("click",load);
+    prev.addEventListener("click",()=>{if(active==="swat"&&sources.swat.page>1){sources.swat.page--;load()}});
+    next.addEventListener("click",()=>{if(active==="swat"&&hasNext){sources.swat.page++;load()}});
+    document.getElementById("workerForm").addEventListener("submit",e=>{
+      e.preventDefault();const i=document.getElementById("workerUrl"),v=i.value.trim();
+      try{if(v){const u=new URL(v);if(u.protocol!=="https:")throw Error();localStorage.setItem("manga-cors-worker",u.href.replace(/\/$/,""))}else localStorage.removeItem("manga-cors-worker");load()}
+      catch{ i.setCustomValidity("أدخل رابط HTTPS صحيحًا");i.reportValidity();i.addEventListener("input",()=>i.setCustomValidity(""),{once:true})}
+    });
+    const saved=workerProxy();if(saved)document.getElementById("workerUrl").value=localStorage.getItem("manga-cors-worker");
+    load();
+  })();
+  </script>
+</body>
+</html>
