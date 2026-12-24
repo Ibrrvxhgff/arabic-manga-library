@@ -173,7 +173,10 @@
     const proxies = [
       {name:"cors.x2u.in",url:t=>`https://cors.x2u.in/?url=${encodeURIComponent(t)}`},
       {name:"corsmirror.onrender.com",url:t=>`https://corsmirror.onrender.com/v1/cors?url=${encodeURIComponent(t)}`},
-      {name:"ThingProxy",url:t=>`https://thingproxy.freeboard.io/fetch/${t}`}
+      {name:"ThingProxy",url:t=>`https://thingproxy.freeboard.io/fetch/${t}`},
+      {name:"AllOrigins",url:t=>`https://api.allorigins.win/raw?url=${encodeURIComponent(t)}`},
+      {name:"CORS Proxy",url:t=>`https://corsproxy.io/?url=${encodeURIComponent(t)}`},
+      {name:"CodeTabs",url:t=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(t)}`}
     ];
     const placeholder = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430"><rect width="300" height="430" fill="#202020"/><rect x="62" y="70" width="176" height="246" rx="12" fill="#292929"/><path d="M105 202h90M105 220h68" stroke="#777" stroke-width="7" stroke-linecap="round"/><text x="150" y="352" fill="#777" font-family="sans-serif" font-size="16" text-anchor="middle">صورة غير متوفرة</text></svg>');
 
