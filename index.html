@@ -213,7 +213,13 @@
         }finally{clearTimeout(timer)}
       });
       try{
-        const result=await Promise.any(attempts);
+        const overall=new Promise((_,reject)=>{
+          setTimeout(()=>reject(new Error("انتهت مهلة الاتصال بالشبكة")),10000);
+        });
+        const result=await Promise.race([
+          Promise.any(attempts),
+          overall
+        ]);
         controllers.forEach(controller=>controller.abort());
         return result;
       }
