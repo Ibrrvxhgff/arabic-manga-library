@@ -1,0 +1,55 @@
+name: Check manga sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch source responses
+        shell: bash
+        run: |
+          set -e
+          curl --fail --location --max-time 30 \
+            -A 'Mozilla/5.0' \
+            'https://meshmanga.com/v2/api/v2/series/?page=1' \
+            -o swat.json
+          curl --fail --location --max-time 30 \
+            -A 'Mozilla/5.0' \
+            'https://fareeqx.com/' \
+            -o team.html
+          curl --fail --location --max-time 30 \
+            -A 'Mozilla/5.0' \
+            'https://starzmanga.org/' \
+            -o starz.html
+          python3 - <<'PY'
+          import json, re
+          from html.parser import HTMLParser
+
+          data = json.load(open("swat.json", "utf-8"))
+          results = data.get("results", [])
+          print("SWAT_RESULTS", len(results))
+          print("SWAT_FIRST_TITLE", results[0].get("title") if results else "")
+
+          poster_count = 0
+          for item in results:
+              poster = item.get("poster") or {}
+              if poster.get("medium") or poster.get("small"):
+                  poster_count += 1
+          print("SWAT_POSTERS", poster_count)
+
+          team = open("team.html", "utf-8", errors="replace").read()
+          starz = open("starz.html", "utf-8", errors="replace").read()
+          print("TEAM_SERIES_LINKS", len(set(re.findall(r'href=[\"\\']([^\"\\']*/series/[^\"\\']*)', team))))
+          print("STARZ_MANGA_LINKS", len(set(re.findall(r'href=[\"\\']([^\"\\']*/manga/[^\"\\']*)', starz))))
+
+          if not results or poster_count == 0:
+              raise SystemExit("Swat data or posters missing")
+          if '/series/' not in team:
+              raise SystemExit("Team X series links missing")
+          if '/manga/' not in starz:
+              raise SystemExit("Manga Starz links missing")
+          PY
