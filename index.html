@@ -290,7 +290,11 @@
         let text,proxy;
         if(cached){items=cached.value.items;hasNext=cached.value.hasNext;proxy="Cache";}
         else{
-          const got=await fetchText(source.url(source.page));text=got.text;proxy=got.proxy;
+          const got=await Promise.race([
+            fetchText(source.url(source.page)),
+            new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة تحميل المصدر")),12000))
+          ]);
+          text=got.text;proxy=got.proxy;
           if(source.kind==="api"){
             const data=JSON.parse(text);
             if(!Array.isArray(data.results))throw new Error("تنسيق JSON غير متوقع");
