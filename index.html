@@ -285,6 +285,13 @@
       retry.hidden=true;proxyName.textContent="تجربة قنوات الاتصال";proxyDot.style.color="#efb535";pager.hidden=source.kind==="html";
       grid.replaceChildren();
       for(let i=0;i<5;i++){const s=document.createElement("div");s.className="card";s.innerHTML='<div class="coverWrap"></div><div class="title"></div>';grid.append(s)}
+      const watchdog=setTimeout(()=>{
+        seq++;
+        items=[];render();
+        state.dataset.state="error";
+        stateText.textContent=`تعذر جلب البيانات: انتهت مهلة تحميل مصدر ${source.name}`;
+        proxyName.textContent="اتصال غير ناجح";proxyDot.style.color="#e50914";retry.hidden=false;
+      },10000);
       try{
         const cached=readCache();
         let text,proxy;
@@ -308,6 +315,7 @@
           writeCache({items,hasNext})
         }
         if(key!==seq)return;
+          clearTimeout(watchdog);
         render();
         state.dataset.state="success";stateText.textContent=`تم جلب ${items.length} عنوانًا من ${source.name}`;
         proxyName.textContent=proxy==="Direct"?"Direct (بدون بروكسي)":proxy==="Cache"?"Cache (نسخة مخبأة)":`B ${proxy}`;
@@ -315,6 +323,7 @@
         if(source.kind==="api"){prev.disabled=source.page<=1;next.disabled=!hasNext;pageNum.textContent=`صفحة ${source.page}`}
       }catch(e){
         if(key!==seq)return;
+        clearTimeout(watchdog);
         items=[];render();state.dataset.state="error";stateText.textContent=`تعذر جلب البيانات: ${e.message}`;
         proxyName.textContent="اتصال غير ناجح";proxyDot.style.color="#e50914";retry.hidden=false
       }
